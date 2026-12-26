@@ -1,0 +1,14 @@
+FLUID LAB - PIPE FLOW SUMMARY
+
+Flow rate: 0.12566370614359174 m^3/s
+Inlet velocity: 4 m/s
+Outlet velocity: 16 m/s
+Inlet pressure: 200000 Pa
+Outlet pressure: 31483.482315986315 Pa
+Pressure loss: 48516.51768401367 Pa
+Head loss: 4.945618520286818 m
+Flow regime: Turbulent
+Segments: 20
+
+MODEL: Steady, incompressible, circular pipe flow.
+METHOD: Continuity, Darcy-Weisbach, extended Bernoulli.

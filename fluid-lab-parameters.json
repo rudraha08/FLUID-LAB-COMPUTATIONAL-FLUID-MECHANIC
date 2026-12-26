@@ -1,0 +1,13 @@
+{
+  "density": 1000,
+  "dynamicViscosity": 0.001,
+  "inletRadius": 0.1,
+  "outletRadius": 0.05,
+  "pipeLength": 10,
+  "roughness": 0.000045,
+  "inletVelocity": 4,
+  "inletPressure": 200000,
+  "elevationDifference": 0,
+  "segmentCount": 20,
+  "gravity": 9.81
+}

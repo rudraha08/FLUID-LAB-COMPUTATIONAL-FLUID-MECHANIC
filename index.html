@@ -1,0 +1,1497 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="data:,">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fluid Lab | Simulation Laboratory</title>
+
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-icon">◈</span>
+            <div>
+                <h1>FLUID LAB</h1>
+                <p>COMPUTATIONAL FLUID MECHANICS</p>
+            </div>
+        </div>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            SYSTEM READY
+        </div>
+    </header>
+
+    <div class="app-layout">
+
+        <aside class="sidebar">
+            <p class="nav-heading">LABORATORY</p>
+
+            <button class="nav-item active"
+                data-page="dashboard">Dashboard</button>
+
+            <button class="nav-item"
+                data-page="hydrostatics">Hydrostatics</button>
+
+            <button class="nav-item"
+                data-page="dynamics">Fluid Dynamics</button>
+
+            <button class="nav-item"
+                data-page="calculus">Calculus Lab</button>
+
+            <button class="nav-item"
+                data-page="cfd">CFD Lab</button>
+
+            <div class="sidebar-footer">
+                <p>FLUID LAB</p>
+                <small>Development Build 0.1</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <section class="page active" id="dashboard">
+
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">WELCOME TO THE LABORATORY</p>
+                        <h2>Simulation Dashboard</h2>
+                        <p>Select an environment to begin your experiment.</p>
+                    </div>
+                    <span class="version">VERSION 0.1</span>
+                </div>
+
+                <div class="simulation-grid">
+
+                    <article class="sim-card"
+                        data-open="hydrostatics">
+                        <div class="card-number">01 / HYDROSTATICS</div>
+                        <div class="card-symbol">◉</div>
+                        <h3>Hydrostatic Pressure</h3>
+                        <p>Investigate pressure distribution in stationary fluids.</p>
+                        <span class="launch">OPEN EXPERIMENT →</span>
+                    </article>
+
+                    <article class="sim-card"
+                        data-open="dynamics">
+                        <div class="card-number">02 / FLUID DYNAMICS</div>
+                        <div class="card-symbol">≈</div>
+                        <h3>Fluid Dynamics</h3>
+                        <p>Explore velocity, pressure and flow through pipes.</p>
+                        <span class="launch">OPEN EXPERIMENT →</span>
+                    </article>
+
+                    <article class="sim-card"
+                        data-open="calculus">
+                        <div class="card-number">03 / MATHEMATICS</div>
+                        <div class="card-symbol">∇</div>
+                        <h3>Calculus Laboratory</h3>
+                        <p>Explore partial derivatives and pressure gradients.</p>
+                        <span class="launch">OPEN EXPERIMENT →</span>
+                    </article>
+
+                    <article class="sim-card"
+                        data-open="cfd">
+                        <div class="card-number">04 / COMPUTATIONAL FLUID DYNAMICS</div>
+                        <div class="card-symbol">▦</div>
+                        <h3>CFD Laboratory</h3>
+                        <p>Explore numerical solutions of fluid flow equations.</p>
+                        <span class="launch">OPEN EXPERIMENT →</span>
+                    </article>
+
+                </div>
+
+                <section class="overview-panel">
+                    <div>
+                        <p class="eyebrow">PROJECT OVERVIEW</p>
+                        <h3>Understanding fluid behaviour through computation.</h3>
+                        <p>
+                            An interactive environment for investigating
+                            hydrostatics, fluid dynamics, multivariable
+                            calculus and computational fluid mechanics.
+                        </p>
+                    </div>
+
+                    <div class="overview-stat">
+                        <span>04</span>
+                        <small>SIMULATION MODULES</small>
+                    </div>
+                </section>
+
+            </section>
+
+            <!-- Simulation pages -->
+
+            <section class="page" id="hydrostatics">
+                <p class="eyebrow">MODULE 01</p>
+                <h2>Hydrostatic Pressure</h2>
+                <p>Stationary fluid pressure distribution.</p>
+
+                <div class="hydro-lab">
+                    <aside class="hydro-controls">
+                        <div class="panel-heading">
+                            <h3>Hydrostatic Controls</h3>
+                            <p>Adjust the fluid and measurement point.</p>
+                        </div>
+
+                        <div class="control-section">
+                            <h4>Fluid Properties</h4>
+                            <div class="control-group">
+                                <label for="hydroDensityNumber">Density <span>kg/m³</span></label>
+                                <div class="control-inputs">
+                                    <input type="range" id="hydroDensityRange"
+                                        data-hydro-param="density" min="500" max="2000"
+                                        step="10" value="1000">
+                                    <input type="number" id="hydroDensityNumber"
+                                        data-hydro-param="density" min="500" max="2000"
+                                        step="10" value="1000">
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <label for="hydroGravityNumber">Gravity <span>m/s²</span></label>
+                                <div class="control-inputs">
+                                    <input type="range" id="hydroGravityRange"
+                                        data-hydro-param="gravity" min="1" max="20"
+                                        step="0.01" value="9.81">
+                                    <input type="number" id="hydroGravityNumber"
+                                        data-hydro-param="gravity" min="1" max="20"
+                                        step="0.01" value="9.81">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="control-section">
+                            <h4>Fluid Domain</h4>
+                            <div class="control-group">
+                                <label for="hydroSurfaceNumber">Surface pressure <span>Pa</span></label>
+                                <div class="control-inputs">
+                                    <input type="range" id="hydroSurfaceRange"
+                                        data-hydro-param="surfacePressure" min="0"
+                                        max="500000" step="1" value="101325">
+                                    <input type="number" id="hydroSurfaceNumber"
+                                        data-hydro-param="surfacePressure" min="0"
+                                        max="500000" step="1" value="101325">
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <label for="hydroDepthNumber">Fluid depth <span>m</span></label>
+                                <div class="control-inputs">
+                                    <input type="range" id="hydroDepthRange"
+                                        data-hydro-param="depth" min="1" max="30"
+                                        step="0.5" value="10">
+                                    <input type="number" id="hydroDepthNumber"
+                                        data-hydro-param="depth" min="1" max="30"
+                                        step="0.5" value="10">
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <label for="hydroWidthNumber">Domain width <span>m</span></label>
+                                <div class="control-inputs">
+                                    <input type="range" id="hydroWidthRange"
+                                        data-hydro-param="width" min="1" max="20"
+                                        step="0.5" value="8">
+                                    <input type="number" id="hydroWidthNumber"
+                                        data-hydro-param="width" min="1" max="20"
+                                        step="0.5" value="8">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="control-section">
+                            <h4>Measurement Point</h4>
+                            <div class="control-group">
+                                <label for="hydroPointDepthNumber">Point depth <span>m</span></label>
+                                <div class="control-inputs">
+                                    <input type="range" id="hydroPointDepthRange"
+                                        data-hydro-param="pointDepth" min="0" max="30"
+                                        step="0.1" value="5">
+                                    <input type="number" id="hydroPointDepthNumber"
+                                        data-hydro-param="pointDepth" min="0" max="30"
+                                        step="0.1" value="5">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="simulation-status success"
+                            id="hydroStatus" role="status" aria-live="polite">
+                            Hydrostatic model ready.
+                        </div>
+                    </aside>
+
+                    <div class="hydro-workspace">
+                        <section class="hydro-field-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Pressure Distribution</h3>
+                                    <p>Pressure increases linearly with depth.</p>
+                                </div>
+                                <span class="live-badge">LIVE FIELD</span>
+                            </div>
+                            <div class="hydro-viewport">
+                                <svg id="hydroField" viewBox="0 0 760 360"
+                                    role="img" aria-label="Hydrostatic pressure field">
+                                    <g id="hydroPressureGrid"></g>
+                                    <g id="hydroAxes"></g>
+                                    <g id="hydroMarker"></g>
+                                </svg>
+                            </div>
+                            <div class="hydro-legend">
+                                <span>Low pressure</span>
+                                <span class="hydro-scale"></span>
+                                <span>High pressure</span>
+                            </div>
+                        </section>
+
+                        <section class="hydro-results">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Pressure Results</h3>
+                                    <p>Calculated at the selected depth.</p>
+                                </div>
+                            </div>
+                            <div class="hydro-results-grid">
+                                <article class="result-card">
+                                    <span>Gauge pressure</span>
+                                    <strong id="hydroGaugeResult">—</strong>
+                                    <small>Pa</small>
+                                </article>
+                                <article class="result-card">
+                                    <span>Absolute pressure</span>
+                                    <strong id="hydroAbsoluteResult">—</strong>
+                                    <small>Pa</small>
+                                </article>
+                                <article class="result-card">
+                                    <span>Pressure in kPa</span>
+                                    <strong id="hydroKpaResult">—</strong>
+                                    <small>kPa</small>
+                                </article>
+                                <article class="result-card">
+                                    <span>Pressure in bar</span>
+                                    <strong id="hydroBarResult">—</strong>
+                                    <small>bar</small>
+                                </article>
+                                <article class="result-card">
+                                    <span>Vertical derivative</span>
+                                    <strong id="hydroDerivativeResult">—</strong>
+                                    <small>Pa/m</small>
+                                </article>
+                                <article class="result-card">
+                                    <span>Gradient magnitude</span>
+                                    <strong id="hydroGradientResult">—</strong>
+                                    <small>Pa/m</small>
+                                </article>
+                            </div>
+                        </section>
+
+                        <section class="hydro-chart-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Pressure vs Depth</h3>
+                                    <p>Gauge pressure through the fluid domain.</p>
+                                </div>
+                            </div>
+                            <svg id="hydroDepthChart" class="chart-svg"
+                                viewBox="0 0 500 210"
+                                role="img" aria-label="Pressure versus depth chart"></svg>
+                        </section>
+
+                        <section class="hydro-equations">
+                            <div class="panel-heading">
+                                <h3>Hydrostatic Model</h3>
+                            </div>
+                            <div class="hydro-equation-grid">
+                                <article>
+                                    <h4>Gauge pressure</h4>
+                                    <strong>P_g = ρgh</strong>
+                                    <p>Pressure above the free surface at depth h.</p>
+                                </article>
+                                <article>
+                                    <h4>Absolute pressure</h4>
+                                    <strong>P_abs = P_surface + ρgh</strong>
+                                    <p>Surface pressure plus the hydrostatic contribution.</p>
+                                </article>
+                                <article>
+                                    <h4>Vertical pressure gradient</h4>
+                                    <strong>∂P/∂z = -ρg</strong>
+                                    <p>Positive z points upward, so pressure decreases upward.</p>
+                                </article>
+                                <article>
+                                    <h4>Assumptions</h4>
+                                    <p>Stationary incompressible fluid, uniform density and constant gravity.</p>
+                                </article>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page" id="dynamics">
+                <p class="eyebrow">MODULE 02</p>
+                <h2>Fluid Dynamics</h2>
+                <p>Velocity and pressure distribution in moving fluids.</p>
+
+                <div class="dynamics-lab">
+                    <aside class="control-panel">
+                        <div class="panel-heading">
+                            <h3>Simulation Controls</h3>
+                            <p>Adjust parameters to update the pipe-flow model.</p>
+                        </div>
+
+                        <div class="control-section">
+                            <h4>Fluid Properties</h4>
+
+                            <div class="control-group">
+                                <label for="densityNumber">Density <span>kg/m³</span></label>
+                                <div class="control-inputs">
+                                    <input type="range" id="densityRange"
+                                        data-param="density" min="500" max="2000"
+                                        step="10" value="1000">
+                                    <input type="number" id="densityNumber"
+                                        data-param="density" min="500" max="2000"
+                                        step="10" value="1000">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="viscosityNumber">Dynamic viscosity <span>Pa·s</span></label>
+                                <div class="control-inputs">
+                                    <input type="range" id="viscosityRange"
+                                        data-param="dynamicViscosity" min="0.0001"
+                                        max="0.1" step="0.0001" value="0.001">
+                                    <input type="number" id="viscosityNumber"
+                                        data-param="dynamicViscosity" min="0.0001"
+                                        max="0.1" step="0.0001" value="0.001">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="control-section">
+                            <h4>Pipe Geometry</h4>
+
+                            <div class="control-group">
+                                <label for="inletRadiusNumber">Inlet radius <span>m</span></label>
+                                <div class="control-inputs">
+                                    <input type="range" id="inletRadiusRange"
+                                        data-param="inletRadius" min="0.02" max="0.2"
+                                        step="0.005" value="0.1">
+                                    <input type="number" id="inletRadiusNumber"
+                                        data-param="inletRadius" min="0.02" max="0.2"
+                                        step="0.005" value="0.1">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="outletRadiusNumber">Outlet radius <span>m</span></label>
+                                <div class="control-inputs">
+                                    <input type="range" id="outletRadiusRange"
+                                        data-param="outletRadius" min="0.02" max="0.2"
+                                        step="0.005" value="0.05">
+                                    <input type="number" id="outletRadiusNumber"
+                                        data-param="outletRadius" min="0.02" max="0.2"
+                                        step="0.005" value="0.05">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="lengthNumber">Pipe length <span>m</span></label>
+                                <div class="control-inputs">
+                                    <input type="range" id="lengthRange"
+                                        data-param="pipeLength" min="1" max="100"
+                                        step="1" value="10">
+                                    <input type="number" id="lengthNumber"
+                                        data-param="pipeLength" min="1" max="100"
+                                        step="1" value="10">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="roughnessNumber">Pipe roughness <span>m</span></label>
+                                <div class="control-inputs">
+                                    <input type="range" id="roughnessRange"
+                                        data-param="roughness" min="0" max="0.005"
+                                        step="0.000001" value="0.000045">
+                                    <input type="number" id="roughnessNumber"
+                                        data-param="roughness" min="0" max="0.005"
+                                        step="0.000001" value="0.000045">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="control-section">
+                            <h4>Flow Parameters</h4>
+
+                            <div class="control-group">
+                                <label for="velocityNumber">Inlet velocity <span>m/s</span></label>
+                                <div class="control-inputs">
+                                    <input type="range" id="velocityRange"
+                                        data-param="inletVelocity" min="0" max="10"
+                                        step="0.1" value="2">
+                                    <input type="number" id="velocityNumber"
+                                        data-param="inletVelocity" min="0" max="10"
+                                        step="0.1" value="2">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="pressureNumber">Inlet pressure <span>Pa</span></label>
+                                <div class="control-inputs">
+                                    <input type="range" id="pressureRange"
+                                        data-param="inletPressure" min="10000"
+                                        max="500000" step="1000" value="200000">
+                                    <input type="number" id="pressureNumber"
+                                        data-param="inletPressure" min="10000"
+                                        max="500000" step="1000" value="200000">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="elevationNumber">Elevation difference <span>m</span></label>
+                                <div class="control-inputs">
+                                    <input type="range" id="elevationRange"
+                                        data-param="elevationDifference" min="-10"
+                                        max="10" step="0.5" value="0">
+                                    <input type="number" id="elevationNumber"
+                                        data-param="elevationDifference" min="-10"
+                                        max="10" step="0.5" value="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="control-section">
+                            <h4>Visual Playback</h4>
+                            <p class="playback-description">
+                                Start or pause the flow animation. Parameter
+                                changes remain live while paused.
+                            </p>
+
+                            <div class="playback-buttons">
+                                <button type="button" id="startSimulation"
+                                    class="playback-button">
+                                    Start
+                                </button>
+                                <button type="button" id="pauseSimulation"
+                                    class="playback-button">
+                                    Pause
+                                </button>
+                                <button type="button" id="resetSimulation"
+                                    class="playback-button reset">
+                                    Reset
+                                </button>
+                            </div>
+
+                            <div class="control-group speed-control">
+                                <label for="simulationSpeedNumber">
+                                    Simulation speed <span>x</span>
+                                </label>
+                                <div class="control-inputs">
+                                    <input type="range"
+                                        id="simulationSpeedRange"
+                                        min="0.25" max="3" step="0.25"
+                                        value="1">
+                                    <input type="number"
+                                        id="simulationSpeedNumber"
+                                        min="0.25" max="3" step="0.25"
+                                        value="1">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="simulation-status" id="simulationStatus"
+                            role="status" aria-live="polite">
+                            Simulation ready.
+                        </div>
+                    </aside>
+
+                    <div class="simulation-workspace">
+                        <section class="visual-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Pipe Flow Visualisation</h3>
+                                    <p>Pressure colour and velocity arrows update together.</p>
+                                </div>
+                                <span class="live-badge"
+                                    id="simulationLiveBadge">PAUSED</span>
+                            </div>
+
+                            <div class="pipe-viewport">
+                                <svg id="pipeVisual" viewBox="0 0 760 270"
+                                    role="img" aria-label="Pipe flow visualisation">
+                                    <defs>
+                                        <linearGradient id="pressureGradient"
+                                            x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop id="inletPressureStop"
+                                                offset="0%" stop-color="#38bdf8"/>
+                                            <stop id="outletPressureStop"
+                                                offset="100%" stop-color="#0ea5e9"/>
+                                        </linearGradient>
+                                        <marker id="arrowHead"
+                                            markerWidth="8" markerHeight="8"
+                                            refX="7" refY="4"
+                                            orient="auto">
+                                            <path d="M0,0 L8,4 L0,8 Z"
+                                                fill="#f8fafc"/>
+                                        </marker>
+                                    </defs>
+
+                                    <text class="pipe-label" x="90" y="38">INLET</text>
+                                    <text class="pipe-label" x="670" y="38"
+                                        text-anchor="end">OUTLET</text>
+
+                                    <path id="pressurePipe"
+                                        d="M90 55 L670 105 L670 165 L90 215 Z"
+                                        fill="url(#pressureGradient)"
+                                        stroke="#60a5fa" stroke-width="2"/>
+
+                                    <path id="pipeOutline"
+                                        d="M90 55 L670 105 L670 165 L90 215 Z"
+                                        fill="none" stroke="#93c5fd"
+                                        stroke-width="1"/>
+
+                                    <path id="flowLine"
+                                        d="M100 135 H660"
+                                        fill="none" stroke="#f8fafc"
+                                        stroke-width="3"
+                                        stroke-dasharray="11 13"/>
+
+                                    <g id="flowArrows"></g>
+                                    <g id="velocityMap"></g>
+                                    <g id="flowParticles"></g>
+
+                                    <text id="inletDimension"
+                                        class="dimension-label"
+                                        x="70" y="135" text-anchor="end">r = 0.100 m</text>
+                                    <text id="outletDimension"
+                                        class="dimension-label"
+                                        x="690" y="135">r = 0.050 m</text>
+                                </svg>
+                            </div>
+
+                            <div class="visual-legends">
+                                <div class="legend-item">
+                                    <span>Pressure</span>
+                                    <span class="pressure-scale"></span>
+                                    <small>Low → High</small>
+                                </div>
+                                <div class="legend-item">
+                                    <span>Velocity</span>
+                                    <span class="velocity-scale"></span>
+                                    <small>Slow → Fast</small>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="results-panel">
+                            <div class="panel-heading">
+                                <h3>Numerical Results</h3>
+                                <p>Calculated by the unified simulation engine.</p>
+                            </div>
+
+                            <div class="results-grid">
+                                <article class="result-card">
+                                    <span>Flow rate</span>
+                                    <strong id="flowRateResult">—</strong>
+                                    <small>m³/s</small>
+                                </article>
+                                <article class="result-card">
+                                    <span>Outlet velocity</span>
+                                    <strong id="outletVelocityResult">—</strong>
+                                    <small>m/s</small>
+                                </article>
+                                <article class="result-card">
+                                    <span>Outlet pressure</span>
+                                    <strong id="outletPressureResult">—</strong>
+                                    <small>Pa</small>
+                                </article>
+                                <article class="result-card">
+                                    <span>Pressure loss</span>
+                                    <strong id="pressureLossResult">—</strong>
+                                    <small>Pa</small>
+                                </article>
+                                <article class="result-card">
+                                    <span>Head loss</span>
+                                    <strong id="headLossResult">—</strong>
+                                    <small>m</small>
+                                </article>
+                                <article class="result-card">
+                                    <span>Flow regime</span>
+                                    <strong id="regimeResult">—</strong>
+                                    <small id="reynoldsResult">Re —</small>
+                                </article>
+                                <article class="result-card">
+                                    <span>Average friction factor</span>
+                                    <strong id="frictionFactorResult">—</strong>
+                                    <small>Darcy f</small>
+                                </article>
+                            </div>
+                        </section>
+
+                        <section class="graph-lab">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Graph Laboratory</h3>
+                                    <p>Position-dependent values from the segmented model.</p>
+                                </div>
+                            </div>
+
+                            <div class="graphs-grid">
+                                <article class="chart-card">
+                                    <h4>Pressure vs Position</h4>
+                                    <svg id="pressureChart" class="chart-svg"
+                                        viewBox="0 0 500 210"
+                                        role="img" aria-label="Pressure versus position chart"></svg>
+                                </article>
+                                <article class="chart-card">
+                                    <h4>Velocity vs Position</h4>
+                                    <svg id="velocityChart" class="chart-svg"
+                                        viewBox="0 0 500 210"
+                                        role="img" aria-label="Velocity versus position chart"></svg>
+                                </article>
+                                <article class="chart-card">
+                                    <h4>Reynolds Number vs Position</h4>
+                                    <svg id="reynoldsChart" class="chart-svg"
+                                        viewBox="0 0 500 210"
+                                        role="img" aria-label="Reynolds number versus position chart"></svg>
+                                </article>
+                                <article class="chart-card">
+                                    <h4>Cumulative Head Loss vs Position</h4>
+                                    <svg id="headLossChart" class="chart-svg"
+                                        viewBox="0 0 500 210"
+                                        role="img" aria-label="Cumulative head loss versus position chart"></svg>
+                                </article>
+                            </div>
+                        </section>
+
+                        <section class="comparison-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Comparison Laboratory</h3>
+                                    <p>Capture two cases and compare their outputs.</p>
+                                </div>
+                            </div>
+
+                            <div class="comparison-actions">
+                                <button type="button" id="saveCaseA"
+                                    class="utility-button">Save Current as Case A</button>
+                                <button type="button" id="saveCaseB"
+                                    class="utility-button">Save Current as Case B</button>
+                                <button type="button" id="compareCases"
+                                    class="utility-button primary">Compare Cases</button>
+                            </div>
+
+                            <div class="comparison-status"
+                                id="comparisonStatus" role="status">
+                                Save Case A and Case B to begin.
+                            </div>
+
+                            <div class="comparison-table-wrap">
+                                <table class="comparison-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Result</th>
+                                            <th>Case A</th>
+                                            <th>Case B</th>
+                                            <th>Difference</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="comparisonTable"></tbody>
+                                </table>
+                            </div>
+                        </section>
+
+                        <section class="export-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Data Export</h3>
+                                    <p>Download the current simulation data.</p>
+                                </div>
+                            </div>
+
+                            <div class="export-actions">
+                                <button type="button" id="exportCsv"
+                                    class="utility-button">Export CSV</button>
+                                <button type="button" id="exportParameters"
+                                    class="utility-button">Save Parameters JSON</button>
+                                <button type="button" id="exportSummary"
+                                    class="utility-button">Download Summary</button>
+                                <button type="button" id="exportGraphs"
+                                    class="utility-button">Download Graphs SVG</button>
+                            </div>
+                        </section>
+
+                        <section class="education-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Equation Reference</h3>
+                                    <p>Definitions, assumptions and limitations.</p>
+                                </div>
+                            </div>
+
+                            <div class="education-grid">
+                                <article>
+                                    <h4>Continuity</h4>
+                                    <strong>Q = AV,  A₁V₁ = A₂V₂</strong>
+                                    <p>
+                                        Steady incompressible flow conserves
+                                        volumetric flow rate through circular
+                                        pipe sections.
+                                    </p>
+                                </article>
+                                <article>
+                                    <h4>Darcy-Weisbach</h4>
+                                    <strong>h_f = f(L/D)(V²/2g)</strong>
+                                    <p>
+                                        Head loss is calculated from the Darcy
+                                        friction factor, pipe length, diameter
+                                        and mean velocity.
+                                    </p>
+                                </article>
+                                <article>
+                                    <h4>Extended Bernoulli</h4>
+                                    <strong>P₁/ρg + V₁²/2g + z₁ =
+                                        P₂/ρg + V₂²/2g + z₂ + h_f</strong>
+                                    <p>
+                                        The model includes velocity change,
+                                        elevation change and friction loss.
+                                    </p>
+                                </article>
+                                <article>
+                                    <h4>Reynolds number</h4>
+                                    <strong>Re = ρVD/μ</strong>
+                                    <p>
+                                        Re below 2300 is laminar, 2300–4000
+                                        is transitional, and above 4000 is
+                                        turbulent for this educational model.
+                                    </p>
+                                </article>
+                                <article>
+                                    <h4>Variable definitions</h4>
+                                    <p>
+                                        ρ density (kg/m³), μ dynamic viscosity
+                                        (Pa·s), V velocity (m/s), D diameter
+                                        (m), L length (m), f Darcy factor,
+                                        g gravity (m/s²), P pressure (Pa).
+                                    </p>
+                                </article>
+                                <article>
+                                    <h4>Assumptions and limitations</h4>
+                                    <p>
+                                        Steady, incompressible, circular pipe
+                                        flow with one-dimensional mean velocity.
+                                        Transitional flow is not assigned a
+                                        reliable friction factor.
+                                    </p>
+                                </article>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page" id="calculus">
+                <p class="eyebrow">MODULE 03</p>
+                <h2>Calculus Laboratory</h2>
+                <p>Partial differentiation and pressure gradients.</p>
+
+                <div class="calculus-lab">
+                    <aside class="calculus-controls">
+                        <div class="panel-heading">
+                            <h3>Pressure Field Controls</h3>
+                            <p>Change the linear pressure model and sample point.</p>
+                        </div>
+
+                        <div class="control-section">
+                            <h4>Fluid and Reference</h4>
+
+                            <div class="control-group">
+                                <label for="calculusPressureNumber">
+                                    Surface pressure <span>Pa</span>
+                                </label>
+                                <div class="control-inputs">
+                                    <input type="range" id="calculusPressureRange"
+                                        data-calculus-param="surfacePressure"
+                                        min="0" max="500000" step="1"
+                                        value="101325">
+                                    <input type="number"
+                                        id="calculusPressureNumber"
+                                        data-calculus-param="surfacePressure"
+                                        min="0" max="500000" step="1"
+                                        value="101325">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="calculusDensityNumber">
+                                    Density <span>kg/m³</span>
+                                </label>
+                                <div class="control-inputs">
+                                    <input type="range" id="calculusDensityRange"
+                                        data-calculus-param="density"
+                                        min="500" max="2000" step="10"
+                                        value="1000">
+                                    <input type="number"
+                                        id="calculusDensityNumber"
+                                        data-calculus-param="density"
+                                        min="500" max="2000" step="10"
+                                        value="1000">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="calculusGravityNumber">
+                                    Gravity <span>m/s²</span>
+                                </label>
+                                <div class="control-inputs">
+                                    <input type="range" id="calculusGravityRange"
+                                        data-calculus-param="gravity"
+                                        min="1" max="20" step="0.01"
+                                        value="9.81">
+                                    <input type="number"
+                                        id="calculusGravityNumber"
+                                        data-calculus-param="gravity"
+                                        min="1" max="20" step="0.01"
+                                        value="9.81">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="control-section">
+                            <h4>Pressure Gradients</h4>
+
+                            <div class="control-group">
+                                <label for="calculusXGradientNumber">
+                                    ∂P/∂x coefficient <span>Pa/m</span>
+                                </label>
+                                <div class="control-inputs">
+                                    <input type="range"
+                                        id="calculusXGradientRange"
+                                        data-calculus-param="xGradient"
+                                        min="-1000" max="1000" step="10"
+                                        value="0">
+                                    <input type="number"
+                                        id="calculusXGradientNumber"
+                                        data-calculus-param="xGradient"
+                                        min="-1000" max="1000" step="10"
+                                        value="0">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="calculusYGradientNumber">
+                                    ∂P/∂y coefficient <span>Pa/m</span>
+                                </label>
+                                <div class="control-inputs">
+                                    <input type="range"
+                                        id="calculusYGradientRange"
+                                        data-calculus-param="yGradient"
+                                        min="-1000" max="1000" step="10"
+                                        value="0">
+                                    <input type="number"
+                                        id="calculusYGradientNumber"
+                                        data-calculus-param="yGradient"
+                                        min="-1000" max="1000" step="10"
+                                        value="0">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="calculusTimeRateNumber">
+                                    ∂P/∂t coefficient <span>Pa/s</span>
+                                </label>
+                                <div class="control-inputs">
+                                    <input type="range"
+                                        id="calculusTimeRateRange"
+                                        data-calculus-param="timeRate"
+                                        min="-100" max="100" step="1"
+                                        value="0">
+                                    <input type="number"
+                                        id="calculusTimeRateNumber"
+                                        data-calculus-param="timeRate"
+                                        min="-100" max="100" step="1"
+                                        value="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="control-section">
+                            <h4>Sample Point and Steps</h4>
+
+                            <div class="control-group">
+                                <label for="calculusXNumber">
+                                    x <span>m</span>
+                                </label>
+                                <div class="control-inputs">
+                                    <input type="range" id="calculusXRange"
+                                        data-calculus-param="x"
+                                        min="-5" max="5" step="0.1"
+                                        value="2">
+                                    <input type="number" id="calculusXNumber"
+                                        data-calculus-param="x"
+                                        min="-5" max="5" step="0.1"
+                                        value="2">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="calculusYNumber">
+                                    y <span>m</span>
+                                </label>
+                                <div class="control-inputs">
+                                    <input type="range" id="calculusYRange"
+                                        data-calculus-param="y"
+                                        min="-5" max="5" step="0.1"
+                                        value="1">
+                                    <input type="number" id="calculusYNumber"
+                                        data-calculus-param="y"
+                                        min="-5" max="5" step="0.1"
+                                        value="1">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="calculusZNumber">
+                                    z (upward) <span>m</span>
+                                </label>
+                                <div class="control-inputs">
+                                    <input type="range" id="calculusZRange"
+                                        data-calculus-param="z"
+                                        min="-10" max="10" step="0.1"
+                                        value="5">
+                                    <input type="number" id="calculusZNumber"
+                                        data-calculus-param="z"
+                                        min="-10" max="10" step="0.1"
+                                        value="5">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="calculusTimeNumber">
+                                    t <span>s</span>
+                                </label>
+                                <div class="control-inputs">
+                                    <input type="range" id="calculusTimeRange"
+                                        data-calculus-param="t"
+                                        min="0" max="20" step="0.1"
+                                        value="1">
+                                    <input type="number" id="calculusTimeNumber"
+                                        data-calculus-param="t"
+                                        min="0" max="20" step="0.1"
+                                        value="1">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="calculusSpatialStepNumber">
+                                    Spatial difference step <span>m</span>
+                                </label>
+                                <div class="control-inputs">
+                                    <input type="range"
+                                        id="calculusSpatialStepRange"
+                                        data-calculus-param="spatialStep"
+                                        min="0.001" max="0.2" step="0.001"
+                                        value="0.01">
+                                    <input type="number"
+                                        id="calculusSpatialStepNumber"
+                                        data-calculus-param="spatialStep"
+                                        min="0.001" max="0.2" step="0.001"
+                                        value="0.01">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="calculusTimeStepNumber">
+                                    Time difference step <span>s</span>
+                                </label>
+                                <div class="control-inputs">
+                                    <input type="range"
+                                        id="calculusTimeStepRange"
+                                        data-calculus-param="timeStep"
+                                        min="0.001" max="1" step="0.001"
+                                        value="0.01">
+                                    <input type="number"
+                                        id="calculusTimeStepNumber"
+                                        data-calculus-param="timeStep"
+                                        min="0.001" max="1" step="0.001"
+                                        value="0.01">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="simulation-status success"
+                            id="calculusStatus" role="status"
+                            aria-live="polite">
+                            Calculus model ready.
+                        </div>
+                    </aside>
+
+                    <div class="calculus-workspace">
+                        <section class="calculus-equations">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Pressure Function</h3>
+                                    <p>One linear, multivariable pressure field.</p>
+                                </div>
+                            </div>
+
+                            <div class="equation-grid">
+                                <article class="equation-card">
+                                    <span>Pressure function</span>
+                                    <strong>P = P₀ + gₓx + gᵧy - ρgz + kₜt</strong>
+                                    <p>
+                                        P₀ is reference pressure, gₓ and gᵧ are
+                                        horizontal pressure gradients, and kₜ is
+                                        the time-dependent pressure rate.
+                                    </p>
+                                </article>
+                                <article class="equation-card">
+                                    <span>Pressure gradient</span>
+                                    <strong>∇P = (∂P/∂x)i + (∂P/∂y)j + (∂P/∂z)k</strong>
+                                    <p>
+                                        The gradient points in the direction of
+                                        increasing pressure. Its magnitude has
+                                        units of Pa/m.
+                                    </p>
+                                </article>
+                            </div>
+                        </section>
+
+                        <section class="calculus-surface-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Interactive Pressure Surface</h3>
+                                    <p>
+                                        The heatmap varies pressure across x and
+                                        upward z at the selected y and t.
+                                    </p>
+                                </div>
+                                <span class="live-badge">LIVE FIELD</span>
+                            </div>
+
+                            <div class="surface-viewport">
+                                <svg id="pressureSurface"
+                                    viewBox="0 0 720 330"
+                                    role="img"
+                                    aria-label="Pressure distribution across x and z">
+                                    <g id="pressureSurfaceGrid"></g>
+                                    <g id="pressureSurfaceAxes"></g>
+                                    <g id="pressureSurfaceMarker"></g>
+                                </svg>
+                            </div>
+
+                            <div class="surface-meta">
+                                <div>
+                                    <span>Pressure at sample point</span>
+                                    <strong id="samplePressure">—</strong>
+                                    <small>Pa</small>
+                                </div>
+                                <div>
+                                    <span>Gradient magnitude</span>
+                                    <strong id="gradientMagnitude">—</strong>
+                                    <small>Pa/m</small>
+                                </div>
+                                <div>
+                                    <span>Gradient direction</span>
+                                    <strong id="gradientDirection">—</strong>
+                                    <small>normalized vector</small>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="calculus-results">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Partial Derivatives</h3>
+                                    <p>
+                                        Analytical derivatives are compared with
+                                        central finite differences.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="derivative-grid">
+                                <article class="derivative-card">
+                                    <span>∂P/∂x</span>
+                                    <strong id="dPdxResult">—</strong>
+                                    <small>Pa/m · horizontal change</small>
+                                </article>
+                                <article class="derivative-card">
+                                    <span>∂P/∂y</span>
+                                    <strong id="dPdyResult">—</strong>
+                                    <small>Pa/m · horizontal change</small>
+                                </article>
+                                <article class="derivative-card">
+                                    <span>∂P/∂z</span>
+                                    <strong id="dPdzResult">—</strong>
+                                    <small>Pa/m · upward change</small>
+                                </article>
+                                <article class="derivative-card">
+                                    <span>∂P/∂t</span>
+                                    <strong id="dPdtResult">—</strong>
+                                    <small>Pa/s · time change</small>
+                                </article>
+                            </div>
+
+                            <div class="comparison-table-wrap">
+                                <table class="comparison-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Derivative</th>
+                                            <th>Analytical</th>
+                                            <th>Numerical</th>
+                                            <th>Absolute error</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="calculusComparisonTable"></tbody>
+                                </table>
+                            </div>
+                        </section>
+
+                        <section class="calculus-interpretation">
+                            <div class="panel-heading">
+                                <h3>Physical Interpretation</h3>
+                            </div>
+                            <div class="interpretation-grid">
+                                <article>
+                                    <h4>Horizontal derivatives</h4>
+                                    <p>
+                                        ∂P/∂x and ∂P/∂y describe pressure
+                                        changes across the horizontal plane.
+                                        In a real fluid, such gradients can
+                                        drive horizontal motion.
+                                    </p>
+                                </article>
+                                <article>
+                                    <h4>Vertical derivative</h4>
+                                    <p>
+                                        ∂P/∂z = -ρg shows that pressure
+                                        decreases upward and increases downward
+                                        in a stationary fluid.
+                                    </p>
+                                </article>
+                                <article>
+                                    <h4>Time derivative</h4>
+                                    <p>
+                                        ∂P/∂t describes a uniform pressure
+                                        change with time. The current model is
+                                        educational and does not solve an
+                                        unsteady Navier-Stokes equation.
+                                    </p>
+                                </article>
+                                <article>
+                                    <h4>Finite-difference accuracy</h4>
+                                    <p>
+                                        The central difference is exact for
+                                        this linear pressure field. For a
+                                        nonlinear field, truncation error
+                                        decreases as the step becomes smaller,
+                                        while excessively small steps can
+                                        increase floating-point round-off error.
+                                    </p>
+                                </article>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page" id="cfd">
+                <p class="eyebrow">MODULE 04</p>
+                <h2>Computational Fluid Dynamics</h2>
+                <p>Numerical simulation of fluid motion.</p>
+
+                <div class="cfd-lab">
+                    <aside class="cfd-controls">
+                        <div class="panel-heading">
+                            <h3>CFD Demonstration Controls</h3>
+                            <p>
+                                A finite-difference streamfunction model for
+                                an incompressible 2D channel.
+                            </p>
+                        </div>
+
+                        <div class="control-section">
+                            <h4>Flow Parameters</h4>
+
+                            <div class="control-group">
+                                <label for="cfdVelocityNumber">
+                                    Inlet velocity <span>m/s</span>
+                                </label>
+                                <div class="control-inputs">
+                                    <input type="range" id="cfdVelocityRange"
+                                        data-cfd-param="inletVelocity"
+                                        min="0.2" max="5" step="0.1"
+                                        value="2">
+                                    <input type="number"
+                                        id="cfdVelocityNumber"
+                                        data-cfd-param="inletVelocity"
+                                        min="0.2" max="5" step="0.1"
+                                        value="2">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="cfdDensityNumber">
+                                    Density <span>kg/m³</span>
+                                </label>
+                                <div class="control-inputs">
+                                    <input type="range" id="cfdDensityRange"
+                                        data-cfd-param="density"
+                                        min="500" max="2000" step="10"
+                                        value="1000">
+                                    <input type="number"
+                                        id="cfdDensityNumber"
+                                        data-cfd-param="density"
+                                        min="500" max="2000" step="10"
+                                        value="1000">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="cfdPressureNumber">
+                                    Inlet pressure <span>Pa</span>
+                                </label>
+                                <div class="control-inputs">
+                                    <input type="range" id="cfdPressureRange"
+                                        data-cfd-param="inletPressure"
+                                        min="10000" max="500000" step="1"
+                                        value="101325">
+                                    <input type="number"
+                                        id="cfdPressureNumber"
+                                        data-cfd-param="inletPressure"
+                                        min="10000" max="500000" step="1"
+                                        value="101325">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="control-section">
+                            <h4>Obstacle Geometry</h4>
+
+                            <div class="control-group">
+                                <label for="cfdRadiusNumber">
+                                    Circle radius <span>m</span>
+                                </label>
+                                <div class="control-inputs">
+                                    <input type="range" id="cfdRadiusRange"
+                                        data-cfd-param="obstacleRadius"
+                                        min="0.3" max="1.4" step="0.05"
+                                        value="0.8">
+                                    <input type="number"
+                                        id="cfdRadiusNumber"
+                                        data-cfd-param="obstacleRadius"
+                                        min="0.3" max="1.4" step="0.05"
+                                        value="0.8">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" class="cfd-run-button"
+                            id="cfdRunButton">
+                            Run Finite-Difference Model
+                        </button>
+
+                        <div class="simulation-status success"
+                            id="cfdStatus" role="status"
+                            aria-live="polite">
+                            CFD demonstration ready.
+                        </div>
+
+                        <div class="cfd-model-note">
+                            <h4>Model scope</h4>
+                            <p>
+                                This is an educational 2D potential-flow-like
+                                demonstration. It does not solve the
+                                time-dependent Navier–Stokes equations,
+                                turbulent transport, or a complete CFD problem.
+                            </p>
+                        </div>
+                    </aside>
+
+                    <div class="cfd-workspace">
+                        <section class="cfd-field-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>2D Flow Field</h3>
+                                    <p>
+                                        Pressure colour, velocity vectors and
+                                        streamlines use the same solved field.
+                                    </p>
+                                </div>
+                                <span class="live-badge">EDUCATIONAL MODEL</span>
+                            </div>
+
+                            <div class="cfd-viewport">
+                                <svg id="cfdField"
+                                    viewBox="0 0 760 370"
+                                    role="img"
+                                    aria-label="Two-dimensional CFD demonstration">
+                                    <defs>
+                                        <marker id="cfdArrowHead"
+                                            markerWidth="8" markerHeight="8"
+                                            refX="7" refY="4"
+                                            orient="auto">
+                                            <path d="M0,0 L8,4 L0,8 Z"
+                                                fill="#f8fafc"/>
+                                        </marker>
+                                    </defs>
+
+                                    <g id="cfdPressureGrid"></g>
+                                    <g id="cfdStreamlines"></g>
+                                    <g id="cfdVelocityVectors"></g>
+                                    <g id="cfdAxes"></g>
+                                    <ellipse id="cfdObstacle"
+                                        class="cfd-obstacle"
+                                        cx="380" cy="185" rx="45" ry="45"/>
+                                    <text class="cfd-field-label"
+                                        x="55" y="20">INLET</text>
+                                    <text class="cfd-field-label"
+                                        x="705" y="20"
+                                        text-anchor="end">OUTLET</text>
+                                </svg>
+                            </div>
+
+                            <div class="cfd-legends">
+                                <div class="legend-item">
+                                    <span>Pressure</span>
+                                    <span class="cfd-pressure-scale"></span>
+                                    <small id="cfdPressureLegend">
+                                        Low → High
+                                    </small>
+                                </div>
+                                <div class="legend-item">
+                                    <span>Velocity vectors</span>
+                                    <span class="cfd-vector-scale"></span>
+                                    <small>Arrow length = speed</small>
+                                </div>
+                                <div class="legend-item">
+                                    <span>Streamlines</span>
+                                    <span class="cfd-streamline-scale"></span>
+                                    <small>Constant streamfunction</small>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="cfd-results">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Numerical Diagnostics</h3>
+                                    <p>
+                                        Results from the current finite-difference
+                                        iteration.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="cfd-results-grid">
+                                <article class="result-card">
+                                    <span>Maximum speed</span>
+                                    <strong id="cfdMaxSpeed">—</strong>
+                                    <small>m/s</small>
+                                </article>
+                                <article class="result-card">
+                                    <span>Average speed</span>
+                                    <strong id="cfdAverageSpeed">—</strong>
+                                    <small>m/s</small>
+                                </article>
+                                <article class="result-card">
+                                    <span>Maximum pressure</span>
+                                    <strong id="cfdMaxPressure">—</strong>
+                                    <small>Pa</small>
+                                </article>
+                                <article class="result-card">
+                                    <span>Minimum pressure</span>
+                                    <strong id="cfdMinPressure">—</strong>
+                                    <small>Pa</small>
+                                </article>
+                                <article class="result-card">
+                                    <span>Continuity residual</span>
+                                    <strong id="cfdContinuity">—</strong>
+                                    <small>average |∇·u|, 1/s</small>
+                                </article>
+                                <article class="result-card">
+                                    <span>Solver convergence</span>
+                                    <strong id="cfdConvergence">—</strong>
+                                    <small id="cfdIterations">iterations —</small>
+                                </article>
+                            </div>
+                        </section>
+
+                        <section class="cfd-equations">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Numerical Model and Boundary Conditions</h3>
+                                    <p>
+                                        A transparent educational discretisation,
+                                        not a full CFD solver.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="cfd-equation-grid">
+                                <article>
+                                    <h4>Incompressibility</h4>
+                                    <strong>∇·u = ∂u/∂x + ∂v/∂y = 0</strong>
+                                    <p>
+                                        The velocity is derived from a
+                                        streamfunction:
+                                        u = ∂ψ/∂y and v = -∂ψ/∂x.
+                                    </p>
+                                </article>
+                                <article>
+                                    <h4>Finite-difference equation</h4>
+                                    <strong>∇²ψ = 0</strong>
+                                    <p>
+                                        Jacobi iteration:
+                                        ψᵢⱼ = (dy²(ψᵢ₋₁ⱼ+ψᵢ₊₁ⱼ)
+                                        + dx²(ψᵢⱼ₋₁+ψᵢⱼ₊₁))
+                                        / (2(dx²+dy²)).
+                                    </p>
+                                </article>
+                                <article>
+                                    <h4>Boundary conditions</h4>
+                                    <strong>ψ = U·y at inlet/outlet</strong>
+                                    <p>
+                                        Top and bottom walls have constant
+                                        streamfunction values. The obstacle
+                                        boundary also has a constant ψ value.
+                                    </p>
+                                </article>
+                                <article>
+                                    <h4>Pressure relation</h4>
+                                    <strong>P = P₀ + ½ρ(U₀²-|u|²)</strong>
+                                    <p>
+                                        This is the steady Bernoulli relation
+                                        for inviscid flow. It does not include
+                                        viscous stress or turbulence.
+                                    </p>
+                                </article>
+                            </div>
+
+                            <div class="cfd-limitations">
+                                <h4>Assumptions and limitations</h4>
+                                <p>
+                                    The field is steady, incompressible and
+                                    inviscid-like. The obstacle boundary is a
+                                    constant-streamfunction condition, not a
+                                    resolved viscous no-slip wall. The model
+                                    does not solve momentum, turbulence,
+                                    unsteady flow, or wall shear stress.
+                                </p>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+
+</body>
+</html>
